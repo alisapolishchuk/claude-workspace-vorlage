@@ -81,6 +81,17 @@ Liest den Plan, führt jeden Schritt der Reihe nach aus, validiert die Arbeit un
 
 Beispiel: `/implement plans/2026-01-28-wettbewerbs-analyse-command.md`
 
+### /shutdown
+
+**Zweck:** Session sauber beenden — Workspace aufräumen, Dateien aktualisieren, committen und pushen.
+
+Am Ende jeder Session ausführen. Claude wird:
+
+1. Workspace scannen und veraltete/temporäre Dateien bereinigen
+2. CLAUDE.md und context/-Dateien auf den neuesten Stand bringen
+3. Änderungen committen und pushen
+4. Einen kurzen Report über erledigte und offene Punkte liefern
+
 ---
 
 ## Kritische Anweisung: Diese Datei pflegen
