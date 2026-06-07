@@ -1,65 +1,80 @@
 # Shutdown
 
-> Session sauber beenden: Workspace scannen, aufräumen, alles auf den neuesten Stand bringen, committen und pushen.
+> Session sauber beenden: zusammenfassen, aufräumen, speichern.
 
-## Instructions
+## Anweisungen
 
 Führe die folgenden Schritte der Reihe nach aus. Überspringe keinen Schritt.
 
-### Schritt 1: Workspace scannen
+### Schritt 1: Session-Rückblick
 
-1. Lies `CLAUDE.md` — prüfe, ob die dokumentierte Struktur noch stimmt
-2. Scanne alle Verzeichnisse:
-   - `context/` — Sind alle Dateien aktuell? Gibt es veraltete Einträge?
-   - `plans/` — Gibt es Pläne mit Status "Draft", die auf "Implemented" stehen sollten?
-   - `outputs/` — Gibt es temporäre oder verwaiste Dateien?
-   - `scripts/` — Gibt es unbenutzte Skripte?
-   - `reference/` — Gibt es veraltete Referenzdokumente?
-3. Prüfe auf Dateien, die nicht in die Struktur gehören (z.B. .DS_Store, temp files, __pycache__, .pyc, logs)
+Denke durch, was in dieser Session passiert ist:
 
-### Schritt 2: Aufräumen
+- Welche Aufgaben wurden erledigt?
+- Welche Entscheidungen wurden getroffen?
+- Was wurde erstellt, geändert oder verworfen?
+- Was ist noch offen?
 
-1. Lösche offensichtlich unnötige Dateien:
-   - `.DS_Store` Dateien
-   - `__pycache__/` Verzeichnisse
-   - `.pyc` Dateien
-   - Temporäre Dateien (*.tmp, *.bak, *.log)
-2. Für Dateien, bei denen unklar ist ob sie gebraucht werden: **NICHT löschen**, sondern in der Zusammenfassung auflisten und den User fragen
+### Schritt 2: Dateien aktualisieren
 
-### Schritt 3: CLAUDE.md aktualisieren
+Prüfe, ob Updates nötig sind:
 
-Prüfe ob CLAUDE.md Änderungen braucht:
-- Neue Dateien/Ordner, die nicht dokumentiert sind?
-- Entfernte Dateien/Ordner, die noch dokumentiert sind?
-- Neue Commands, Skripte oder Workflows, die aufgelistet werden müssen?
-- Offene Punkte, die erledigt wurden und abgehakt werden können?
+1. **`context/current-data.md`** — Neue Erkenntnisse, geänderte Prioritäten, relevante Zahlen oder Fakten aus der Session eintragen
+2. **`context/strategy.md`** — Falls sich die Richtung geändert hat, aktualisieren
+3. **`CLAUDE.md`** — Falls neue Commands, Ordner oder Workflows entstanden sind, dokumentieren
+4. **Offene Pläne in `plans/`** — Status aktualisieren (z.B. "Entwurf" → "In Bearbeitung" oder "Abgeschlossen")
 
-Falls ja: Aktualisiere CLAUDE.md.
+Nur aktualisieren, was sich tatsächlich geändert hat. Kein künstliches Aufblähen.
 
-### Schritt 4: Context-Dateien prüfen
+### Schritt 3: Inbox aufräumen
 
-Prüfe jede Datei in `context/`:
-- Stimmen die Informationen noch mit dem überein, was in dieser Session passiert ist?
-- Gibt es neue Erkenntnisse, die festgehalten werden sollten?
+Prüfe `inbox/`:
 
-Falls ja: Aktualisiere die betreffenden Dateien.
+- Gibt es Notizen, die verarbeitet wurden? Falls ja, in den passenden Output oder Plan überführen und die Inbox-Datei löschen.
+- Nicht verarbeitete Notizen bleiben — keine Einschätzung erzwingen.
 
-### Schritt 5: Git — Committen und Pushen
+### Schritt 4: Temporäre Dateien bereinigen
 
-1. `git status` — Was hat sich geändert?
-2. Stage alle relevanten Änderungen (KEINE Secrets, KEINE .env)
-3. Commit mit beschreibender Message: "Shutdown: [was aufgeräumt/aktualisiert wurde]"
+Lösche nur offensichtlich unnötige Dateien:
+
+- `.DS_Store`
+- `*.tmp`, `*.bak`
+- Leere Dateien ohne Inhalt
+
+Für alles Unklare: nicht löschen, sondern in der Zusammenfassung erwähnen.
+
+### Schritt 5: Git — Änderungen sichern
+
+Falls dieses Verzeichnis ein Git-Repository ist:
+
+1. `git status` — was hat sich geändert?
+2. Alle relevanten Änderungen stagen (KEINE Secrets, KEINE `.env`)
+3. Commit mit beschreibender Message: `"Shutdown: [was wurde erledigt/aktualisiert]"`
 4. Push auf Remote
 
-### Schritt 6: Zusammenfassung
+Falls kein Git-Repository vorhanden: diesen Schritt überspringen.
 
-Liefere einen kurzen Report:
+### Schritt 6: Zusammenfassung liefern
 
-1. **Aufgeräumt:** Welche Dateien wurden gelöscht oder bereinigt?
-2. **Aktualisiert:** Welche Dateien wurden auf den neuesten Stand gebracht?
-3. **Offen:** Was konnte nicht automatisch erledigt werden? (Fragen an den User)
-4. **Nächste Session:** Was sollte als nächstes angegangen werden?
+Liefere einen kompakten Abschlussbericht:
+
+---
+
+**Session-Zusammenfassung**
+
+**Erledigt:**
+- [Was wurde abgeschlossen]
+
+**Aktualisiert:**
+- [Welche Dateien wurden geändert und warum]
+
+**Noch offen:**
+- [Was nicht fertig wurde oder eine Entscheidung braucht]
+
+**Nächste Session:** [Konkrete Empfehlung — womit am besten weitermachen?]
+
+---
 
 ### Schritt 7: Verabschiedung
 
-Verabschiede dich persönlich und freundlich vom Benutzer. Fasse kurz zusammen, was ihr in dieser Session gemeinsam erreicht habt, und wünsche einen guten Tag/Abend. Halte den Ton warm aber professionell — wie ein guter Kollege, der Feierabend macht. Warte auf die Antwort des Benutzers, damit er sich auch verabschieden kann, bevor die Session endet.
+Verabschiede dich kurz und persönlich. Ein Satz reicht — kein langer Abschlussmonolog. Warte auf die Antwort des Users.

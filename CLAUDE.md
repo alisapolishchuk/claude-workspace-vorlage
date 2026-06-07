@@ -30,12 +30,13 @@ Claude sollte sich immer über `/prime` am Session-Start orientieren, dann mit v
 ├── CLAUDE.md              # Diese Datei — Kern-Kontext, immer geladen
 ├── .claude/
 │   └── commands/          # Slash-Commands, die Claude ausführen kann
-│       ├── prime.md       # /prime — Session-Initialisierung
-│       ├── create-plan.md  # /create-plan — Implementierungspläne erstellen
-│       └── implement.md   # /implement — Pläne umsetzen
+│       ├── start.md        # /start — Session starten, Kontext laden
+│       ├── capture.md      # /capture — Schnelle Notiz in inbox/ speichern
+│       ├── plan.md         # /plan — Projektplan erstellen
+│       └── shutdown.md     # /shutdown — Session beenden und speichern
 ├── context/               # Hintergrund-Kontext über den User und das Projekt
-│                          # (Vom User mit Rolle, Zielen, Strategien befüllen)
-├── plans/                 # Implementierungspläne erstellt von /create-plan
+├── inbox/                 # Schnelle Notizen, erfasst mit /capture
+├── plans/                 # Projektpläne, erstellt mit /plan
 ├── outputs/               # Arbeitsergebnisse und Deliverables
 ├── reference/             # Vorlagen, Beispiele, wiederverwendbare Patterns
 └── scripts/               # Automatisierungsskripte (falls zutreffend)
@@ -45,8 +46,9 @@ Claude sollte sich immer über `/prime` am Session-Start orientieren, dann mit v
 
 | Verzeichnis  | Zweck                                                                                   |
 | ------------ | --------------------------------------------------------------------------------------- |
-| `context/`   | Wer der User ist, seine Rolle, aktuelle Prioritäten, Strategien. Gelesen von `/prime`. |
-| `plans/`     | Detaillierte Implementierungspläne. Erstellt mit `/create-plan`, umgesetzt mit `/implement`. |
+| `context/`   | Wer der User ist, seine Rolle, aktuelle Prioritäten, Strategien. Gelesen von `/start`. |
+| `inbox/`     | Schnelle Notizen, erfasst mit `/capture`. Werden in späteren Sessions verarbeitet.      |
+| `plans/`     | Projektpläne. Erstellt mit `/plan`.                                                     |
 | `outputs/`   | Deliverables, Analysen, Reports und Arbeitsergebnisse.                                 |
 | `reference/` | Hilfreiche Dokumentation, Vorlagen und Patterns für verschiedene Workflows.            |
 | `scripts/`   | Automatisierungs- und Tooling-Skripte.                                                 |
@@ -55,42 +57,43 @@ Claude sollte sich immer über `/prime` am Session-Start orientieren, dann mit v
 
 ## Commands
 
-### /prime
+### /start
 
-**Zweck:** Neue Session mit vollem Kontext-Bewusstsein initialisieren.
+**Zweck:** Session starten — alle Kontext-Dateien laden und kompakten Status anzeigen.
 
 Am Anfang jeder Session ausführen. Claude wird:
 
-1. CLAUDE.md und Kontext-Dateien lesen
-2. Verständnis von User, Workspace und Zielen zusammenfassen
-3. Bereitschaft zur Unterstützung bestätigen
+1. CLAUDE.md und alle `context/`-Dateien lesen
+2. `inbox/`, `plans/` und `outputs/` kurz scannen
+3. Kompakten Status liefern: Wer bist du, aktuelle Prioritäten, offene Punkte
 
-### /create-plan [anforderung]
+### /capture [notiz]
 
-**Zweck:** Detaillierten Implementierungsplan erstellen, bevor Änderungen gemacht werden.
+**Zweck:** Schnelle Notiz sofort in `inbox/` speichern — ohne Unterbrechung des Flows.
 
-Verwenden beim Hinzufügen neuer Funktionalität, Commands, Skripte oder bei strukturellen Änderungen. Erzeugt ein gründliches Plan-Dokument in `plans/`, das Kontext, Begründung und schrittweise Aufgaben erfasst.
+Beispiel: `/capture Idee für Newsletter: KI-Tools im Alltag vergleichen`
 
-Beispiel: `/create-plan Wettbewerbs-Analyse-Command hinzufügen`
+Claude speichert die Notiz als datierte Datei in `inbox/` und bestätigt mit einer Zeile.
 
-### /implement [plan-pfad]
+### /plan [anforderung]
 
-**Zweck:** Einen mit /create-plan erstellten Plan umsetzen.
+**Zweck:** Ausführlichen Projektplan erstellen und in `plans/` ablegen.
 
-Liest den Plan, führt jeden Schritt der Reihe nach aus, validiert die Arbeit und aktualisiert den Plan-Status.
+Verwenden für neue Projekte, Vorhaben oder komplexe Aufgaben. Claude analysiert die Anforderung, liest den Kontext und erstellt einen strukturierten Plan mit Schritten, Entscheidungen und Erfolgskriterien.
 
-Beispiel: `/implement plans/2026-01-28-wettbewerbs-analyse-command.md`
+Beispiel: `/plan Website-Relaunch für Q3 planen`
 
 ### /shutdown
 
-**Zweck:** Session sauber beenden — Workspace aufräumen, Dateien aktualisieren, committen und pushen.
+**Zweck:** Session sauber beenden — zusammenfassen, Dateien aktualisieren, Änderungen speichern.
 
 Am Ende jeder Session ausführen. Claude wird:
 
-1. Workspace scannen und veraltete/temporäre Dateien bereinigen
-2. CLAUDE.md und context/-Dateien auf den neuesten Stand bringen
-3. Änderungen committen und pushen
-4. Einen kurzen Report über erledigte und offene Punkte liefern
+1. Session-Rückblick erstellen (was erledigt, was offen)
+2. Geänderte `context/`-Dateien und Pläne aktualisieren
+3. Inbox verarbeiteter Notizen aufräumen
+4. Änderungen per Git committen und pushen (falls Repository vorhanden)
+5. Kompakten Abschlussbericht und Empfehlung für die nächste Session liefern
 
 ---
 
@@ -124,11 +127,11 @@ Um diesen Workspace an deine eigenen Bedürfnisse anzupassen, fülle deine Konte
 
 ## Session-Workflow
 
-1. **Start**: `/prime` ausführen, um Kontext zu laden
-2. **Arbeiten**: Commands verwenden oder Claude direkt mit Aufgaben beauftragen
-3. **Änderungen planen**: `/create-plan` vor größeren Ergänzungen verwenden
-4. **Umsetzen**: `/implement` zum Ausführen von Plänen verwenden
-5. **Pflegen**: Claude aktualisiert CLAUDE.md und context/ während sich der Workspace weiterentwickelt
+1. **Start**: `/start` ausführen — Kontext laden, Status bekommen
+2. **Notizen festhalten**: `/capture [text]` für schnelle Ideen und Informationen
+3. **Planen**: `/plan [anforderung]` für neue Projekte oder komplexe Aufgaben
+4. **Arbeiten**: Claude direkt beauftragen oder Pläne aus `plans/` umsetzen lassen
+5. **Beenden**: `/shutdown` — Zusammenfassung, Updates, Git-Commit
 
 ---
 
